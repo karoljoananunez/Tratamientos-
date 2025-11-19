@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tratamientos Dentales UMM</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" defer></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2d2d2d;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.5rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      grid-template-columns: repeat(6, 1fr); /*6 columnas*/
+      gap: 20px;
+    }
+     .product img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #carrito {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    #barcode {
+      display: block;
+      margin: 20px auto;
+    }
+    .ticket {
+  width: 260px;
+  background: #fff;
+  padding: 15px;
+  border: 1px dashed #000;
+  margin-top: 20px;
+  font-family: monospace;
+}
+
+.oculto {
+  display: none;
+}
+
+.ticket h3 {
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+  <header>TRATAMIENTOS DENTALES UMM🛒</header>
+
+  <div class="container">
+    <div class="product">
+      <img src="IMG/apicectomia.jpeg" alt="Apicectomia">
+      <h3>Apicectomia con obturacion MTA</h3>
+      <p>$2,563 MXN</p>
+      <button onclick="agregarAlCarrito('Apicectomia', 2563)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/arco.jpeg" alt="Arco">
+      <h3>Arco lingual</h3>
+      <p>$350 MXN</p>
+      <button onclick="agregarAlCarrito('Arco', 350)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/blanqueamiento.jpeg" alt="Blanqueamiento"> 
+      <h3>Blanqueamiento</h3>
+      <p>$1,300 MXN</p>
+      <button onclick="agregarAlCarrito('Blanqueamiento', 1300)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/boton.jpeg" alt="Blanqueamiento"> 
+      <h3>Boton de nance</h3>
+      <p>$350 MXN</p>
+      <button onclick="agregarAlCarrito('Boton', 350)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/carillas.jpeg" alt="Blanqueamiento"> 
+      <h3>Carilla de porcelana/disilicato o e max sin laboratorio</h3>
+      <p>$1,078 MXN</p>
+      <button onclick="agregarAlCarrito('Carilla', 1078)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/cementado.jpeg" alt="Cementado">
+      <h3>Cementado por unidad</h3>
+      <p>$350 MXN</p>
+      <button onclick="agregarAlCarrito('Cementado', 350)">Agregar</button>
+    </div>
+     </div>
+    <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+        <img src="IMG/alargamiento.jpeg" alt="Cirugia de alargamiento">
+      <h3>Cirugia de alargamiento de corona (especialista)</h3>
+      <p>$1,738 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia de alargamiento', 1738)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/elevacion.jpeg" alt="Cirugia de elevacion">
+      <h3>Cirugia de elevacion de seno maxilar (especialista)</h3>
+      <p>$3,388 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia de elevacion', 3388)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/recontorneo.jpeg" alt="Cirugia de recontorneo">
+      <h3>Cirugia de recontorneo estetico (especialista)</h3>
+      <p>$1,848 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia de recontorneo', 1848)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/tejidosb.jpeg" alt="Cirugia de tejidos">
+      <h3>Cirugia de tejidos blandos</h3>
+      <p>$880 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia de tejidos', 880)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/mucogingival.jpeg" alt="Cirugia mucogingival">
+      <h3>Cirugia mucogingival (especialista)</h3>
+      <p>$1,958 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia mucogingival', 1958)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/tercermolar.jpeg" alt="Cirugia tercer molar">
+      <h3>Cirugia tercer molar</h3>
+      <p>$690 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia de tercer molar', 690)">Agregar</button>
+    </div>
+  </div>
+   <!--Si agregas otros 6 productos-->
+    <div class="container">  
+    <div class="product">
+         <img src="IMG/molarcomplicada.jpeg" alt="Cirugia tercer molar complicada">
+      <h3>Cirugia tercer molar complicada (especialista)</h3>
+      <p>$1,450 MXN</p>
+      <button onclick="agregarAlCarrito('Cirugia tercer molar complicada', 1450)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/coronainf.jpeg" alt="Corona acero infantil">
+      <h3>Corona de acero infantil</h3>
+      <p>$590 MXN</p>
+      <button onclick="agregarAlCarrito('Corona acero infantil', 590)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/coronazirc.jpeg" alt="Cirugia de zirconia">
+      <h3>Corona de zirconia sin laboratorio</h3>
+      <p>$870 MXN</p>
+      <button onclick="agregarAlCarrito('Corona de zirconia', 870)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/resinacelu.jpeg" alt="Corona resina">
+      <h3>Corona infantil de resina con funda de celuloide</h3>
+      <p>$693 MXN</p>
+      <button onclick="agregarAlCarrito('Corona infantil de resina', 693)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/metalporc.jpeg" alt="Corona metal porcelana">
+      <h3>Corona metal porcelana sin laboratorio</h3>
+      <p>$528 MXN</p>
+      <button onclick="agregarAlCarrito('Corona metal porcelana', 528)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/metporcue.jpeg" alt="Corona cuello ceramico">
+      <h3>Corona metal porcelana con cuello ceramico sin laboratorio</h3>
+      <p>$528 MXN</p>
+      <button onclick="agregarAlCarrito('Corona cuello ceramico', 528)">Agregar</button>
+    </div>
+  </div>
+   <!--Si agregas otros 6 productos-->
+    <div class="container">  
+    <div class="product">
+         <img src="IMG/corocer.jpeg" alt="Corona de ceromero">
+      <h3>Corona de ceromero</h3>
+      <p>$750 MXN</p>
+      <button onclick="agregarAlCarrito('Corona de ceromero', 750)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/porcempress.jpeg" alt="Corona porcelana empress">
+      <h3>Corona porcelana empress/disilicato de litio sin laboratorio</h3>
+      <p>$870 MXN</p>
+      <button onclick="agregarAlCarrito('Corona de porcelana empress', 870)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/practpfija.jpeg" alt="Corona protesis fija">
+      <h3>Corona practica de protesis fija</h3>
+      <p>$600 MXN</p>
+      <button onclick="agregarAlCarrito('Corona protesis fija', 600)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/totalmet.jpeg" alt="Corona total metalica">
+      <h3>Corona total metalica sin laboratorio</h3>
+      <p>$528 MXN</p>
+      <button onclick="agregarAlCarrito('Corona total metalica', 528)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/curetaje.jpeg" alt="Curetaje por cuadrante">
+      <h3>Curetaje por cuadrante</h3>
+      <p>$363 MXN</p>
+      <button onclick="agregarAlCarrito('Curetaje por cuadrante', 363)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/derunidad.jpeg" alt="Derecho a unidad">
+      <h3>Derecho a unidad dental paciente diplomado</h3>
+      <p>$253 MXN</p>
+      <button onclick="agregarAlCarrito('Derecho a unidad', 253)">Agregar</button>
+    </div>
+  </div>
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+       <img src="IMG/detartraje.jpeg" alt="Detartraje">
+      <h3>Detartraje</h3>
+      <p>$363 MXN</p>
+      <button onclick="agregarAlCarrito('Detartraje', 363)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/diagnostico.jpeg" alt="Diagnostico">
+      <h3>Diagnostico</h3>
+      <p>$70 MXN</p>
+      <button onclick="agregarAlCarrito('Diagnostico', 70)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/diaginf.jpeg" alt="Diagnostico infantil">
+      <h3>Diagnostico infantil</h3>
+      <p>$70 MXN</p>
+      <button onclick="agregarAlCarrito('Diagnostico infantil', 70)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/endoant.jpeg" alt="Endodoncia anterior">
+      <h3>Endodoncia anterior</h3>
+      <p>$650 MXN</p>
+      <button onclick="agregarAlCarrito('Endodoncia anterior', 650)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/endoespec.jpeg" alt="Endodoncia especialista">
+      <h3>Endodoncia por especialista</h3>
+      <p>$1,628 MXN</p>
+      <button onclick="agregarAlCarrito('Endodoncia especialista', 1628)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/endopost.jpeg" alt="Endodoncia posterior">
+      <h3>Endodoncia posterior</h3>
+      <p>$760 MXN</p>
+      <button onclick="agregarAlCarrito('Endodoncia posterior', 760)">Agregar</button>
+    </div>
+  </div>
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+      <img src="IMG/extraccion.jpeg" alt="Extraccion">
+      <h3>Extraccion</h3>
+      <p>$230 MXN</p>
+      <button onclick="agregarAlCarrito('Extraccion', 230)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/extrainf.jpeg" alt="Extraccion infantil">
+      <h3>Extraccion infantil</h3>
+      <p>$200 MXN</p>
+      <button onclick="agregarAlCarrito('Extraccion infantil', 200)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/tejbiopsia.jpeg" alt="Extraccion de tejido">
+      <h3>Extraccion de tejido para biopsia</h3>
+      <p>$500 MXN</p>
+      <button onclick="agregarAlCarrito('Extraccion de tejido', 500)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/gingivectomia.jpg" alt="Gingivectomia">
+      <h3>Gingivectomia (especialista)</h3>
+      <p>$1,450 MXN</p>
+      <button onclick="agregarAlCarrito('Gingivectomia', 1450)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/guardaoclusal.jpg" alt="Guarda oclusal">
+      <h3>Guarda oclusal</h3>
+      <p>$500 MXN</p>
+      <button onclick="agregarAlCarrito('Guarda oclusal', 500)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/hcperio.jpg" alt="Historia clinica periodoncia">
+      <h3>Historia clinica periodoncia</h3>
+      <p>$150 MXN</p>
+      <button onclick="agregarAlCarrito('Historia clinica periodoncia', 150)">Agregar</button>
+    </div>
+  </div>
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+        <img src="IMG/incrusmet.jpg" alt="Incrustacion metalica">
+      <h3>Incrustacion metalica sin laboratorio</h3>
+      <p>$425 MXN</p>
+      <button onclick="agregarAlCarrito('Incrustacion metalica', 425)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/incrusporc.jpg" alt="Incrustacion porcelana">
+      <h3>Incrustacion porcelana e max o disilicato sin laboratorio</h3>
+      <p>$528 MXN</p>
+      <button onclick="agregarAlCarrito('Incrustacion porcelana', 528)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/libreta.jpg" alt="Libreta">
+      <h3>Libreta de practicas en odontologia</h3>
+      <p>$40 MXN</p>
+      <button onclick="agregarAlCarrito('Libreta', 40)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/limpieza.jpg" alt="Limpieza">
+      <h3>Limpieza</h3>
+      <p>$200 MXN</p>
+      <button onclick="agregarAlCarrito('Limpieza', 200)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/limpinfa.jpg" alt="Limpieza infantil">
+      <h3>Limpieza infantil y ATF</h3>
+      <p>$150 MXN</p>
+      <button onclick="agregarAlCarrito('Limpieza infantil', 150)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/lipbumper.jpg" alt="Lip bumper">
+      <h3>Lip bumper</h3>
+      <p>$400 MXN</p>
+      <button onclick="agregarAlCarrito('Lip bumper', 400)">Agregar</button>
+    </div>
+  </div>
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/mantenedorfrente.png" alt="Mantenedor frente estetico">
+      <h3>Mantenedor con frente estetico</h3>
+      <p>$520 MXN</p>
+      <button onclick="agregarAlCarrito('Mantenedor frente estetico', 520)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/mantenedorespacio.jpg" alt="Mantenedor de espacio">
+      <h3>Mantenedor de espacio</h3>
+      <p>$350 MXN</p>
+      <button onclick="agregarAlCarrito('Mantenedor de espacio', 350)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/manteintra.png" alt="Mantenedor intraoseo">
+      <h3>Mantenedor de espacio intraoseo</h3>
+      <p>$450 MXN</p>
+      <button onclick="agregarAlCarrito('Mantenedor intraoseo', 450)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/manual.jpg" alt="Manual practicas">
+      <h3>Manual de practicas odontologia</h3>
+      <p>$140 MXN</p>
+      <button onclick="agregarAlCarrito('Manual practicas', 140)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/modelo_estudio.jpg" alt="Modelos de estudio">
+      <h3>Modelos de estudio</h3>
+      <p>$180 MXN</p>
+      <button onclick="agregarAlCarrito('Modelos de estudio', 180)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/nucleo.jpg" alt="Nucleo o muñon">
+      <h3>Nucleo o muñon de ionomero</h3>
+      <p>$550 MXN</p>
+      <button onclick="agregarAlCarrito('Nucleo o muñon', 550)">Agregar</button>
+    </div>
+  </div>
+ 
+   <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/obtionomero.png" alt="Obturacion con Ionomero">
+      <h3>Obturacion con Ionomero</h3>
+      <p>$380 MXN</p>
+      <button onclick="agregarAlCarrito('Obturacion con Ionomero', 380)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/mta.jpg" alt="Obturacion con MTA">
+      <h3>Obturacion con MTA</h3>
+      <p>$1,600 MXN</p>
+      <button onclick="agregarAlCarrito('Obturacion con MTA', 1600)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/obtutemp.jpg" alt="Obturacion temporal">
+      <h3>Obturacion temporal</h3>
+      <p>$170 MXN</p>
+      <button onclick="agregarAlCarrito('Obturacion temporal', 170)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/paqperio.jpg" alt="Paquete Perio">
+      <h3>Paquete Perio (modelos, detartraje y 4 curetajes)</h3>
+      <p>$1,650 MXN</p>
+      <button onclick="agregarAlCarrito('Paquete Perio', 1650)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/paqinfantil.jpg" alt="Paquete Infantil">
+      <h3>Paquete Infantil (diagnostico, 4rx y profilactico)</h3>
+      <p>$465 MXN</p>
+      <button onclick="agregarAlCarrito('Paquete Infantil', 465)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/resinainf.jpg" alt="Paquete 4 resinas">
+      <h3>Paquete de 4 resinas infantiles</h3>
+      <p>$1,350 MXN</p>
+      <button onclick="agregarAlCarrito('Paquete 4 resinas', 1350)">Agregar</button>
+    </div>
+  </div>
+
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/pulpoycorona.jpg" alt="Paquete Pulpotomia y corona">
+      <h3>Paquete Pulpotomia y corona</h3>
+      <p>$800 MXN</p>
+      <button onclick="agregarAlCarrito('Paquete Pulpotomia y corona', 800)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/postefibra.jpg" alt="Poste fibra vidrio">
+      <h3>Poste fibra de vidrio</h3>
+      <p>$980 MXN</p>
+      <button onclick="agregarAlCarrito('Poste fibra vidrio', 980)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/postemet.jpg" alt="Poste metalico prefabricado">
+      <h3>Poste metalico prefabricado</h3>
+      <p>$770 MXN</p>
+      <button onclick="agregarAlCarrito('Poste metalico prefabricado', 770)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/postevac.jpg" alt="Poste vaciado">
+      <h3>Poste vaciado sin laboratorio</h3>
+      <p>$286 MXN</p>
+      <button onclick="agregarAlCarrito('Poste vaciado', 286)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/protesis-flexiblesbilateral.jpg" alt="Protesis flexible bilateral">
+      <h3>Protesis flexible bilateral sin laboratorio</h3>
+      <p>$1,188 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis flexible bilateral', 1188)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/Flexiblesunilateral.jpeg" alt="Protesis flexible unilateral">
+      <h3>Protesis flexible unilateral sin laboratorio</h3>
+      <p>$968 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis flexible unilateral', 968)">Agregar</button>
+    </div>
+  </div>
+
+<!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/protesisinme.jpg" alt="Protesis inmediata">
+      <h3>Protesis inmediata acrilico sin laboratorio</h3>
+      <p>$418 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis inmediata', 418)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/protesisparcial.jpeg" alt="Protesis parcial">
+      <h3>Protesis parcial de acrilico sin laboratorio</h3>
+      <p>$748 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis parcial', 748)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/metal-acrilico.jpeg" alt="Protesis removible metal">
+      <h3>Protesis removible metal acrilico sin laboratorio</h3>
+      <p>$1,188 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis removible metal', 1188)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/Protesis-Total.jpg" alt="Protesis total acrilico">
+      <h3>Protesis total acrilico c/u sin laboratorio</h3>
+      <p>$968 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis total acrilico', 968)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/protesislucitone.jpg" alt="Protesis total lucitone">
+      <h3>Protesis total lucitone o similar sin laboratorio</h3>
+      <p>$968 MXN</p>
+      <button onclick="agregarAlCarrito('Protesis total lucitone', 968)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/provcocido.jpg" alt="Provisional acrilico cocido">
+      <h3>Provisional acrilico cocido por unidad sin laboratorio</h3>
+      <p>$308 MXN</p>
+      <button onclick="agregarAlCarrito('Provisional acrilico cocido', 308)">Agregar</button>
+    </div>
+  </div>
+
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/provisional-de-acrilico.png" alt="Provisional acrilico rapido">
+      <h3>Provisional acrilico rapido por unidad</h3>
+      <p>$330 MXN</p>
+      <button onclick="agregarAlCarrito('Provisional acrilico rapido', 330)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/provresina.jpg" alt="Provisional resina">
+      <h3>Provisional de resina sin laboratorio</h3>
+      <p>$418 MXN</p>
+      <button onclick="agregarAlCarrito('Provisional resina', 418)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/provisional.jpg" alt="Provisional repeticion">
+      <h3>Provisional (repeticion)</h3>
+      <p>$120 MXN</p>
+      <button onclick="agregarAlCarrito('Provisional repeticion', 120)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/pulpectomia.png" alt="Pulpectomia">
+      <h3>Pulpectomia</h3>
+      <p>$550 MXN</p>
+      <button onclick="agregarAlCarrito('Pulpectomia', 550)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/pulpo.jpg" alt="Pulpotomia">
+      <h3>Pulpotomia</h3>
+      <p>$444 MXN</p>
+      <button onclick="agregarAlCarrito('Pulpotomia', 444)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/rx.jpg" alt="Radiografia">
+      <h3>Radiografia</h3>
+      <p>$90 MXN</p>
+      <button onclick="agregarAlCarrito('Radiografia', 90)">Agregar</button>
+    </div>
+  </div>
+
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/Rxinfantil.png" alt="Radiografia infantil">
+      <h3>Radiografia infantil</h3>
+      <p>$90 MXN</p>
+      <button onclick="agregarAlCarrito('Radiografia infantil', 90)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/rxoclusal.jpg" alt="Radiografia oclusal">
+      <h3>Radiografia oclusal</h3>
+      <p>$200 MXN</p>
+      <button onclick="agregarAlCarrito('Radiografia oclusal', 200)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/rebase.png" alt="Rebase protesis">
+      <h3>Rebase de protesis</h3>
+      <p>$350 MXN</p>
+      <button onclick="agregarAlCarrito('Rebase protesis', 350)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/locker.jpg" alt="Renta locker">
+      <h3>Renta de locker</h3>
+      <p>$130 MXN</p>
+      <button onclick="agregarAlCarrito('Renta locker', 130)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/Rsinaante.jpg" alt="Resina anterior">
+      <h3>Resina en anterior</h3>
+      <p>$380 MXN</p>
+      <button onclick="agregarAlCarrito('Resina anterior', 380)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/resinapost.jpg" alt="Resina posterior">
+      <h3>Resina en posterior</h3>
+      <p>$450 MXN</p>
+      <button onclick="agregarAlCarrito('Resina posterior', 450)">Agregar</button>
+    </div>
+  </div>
+
+  <!--Si agregas otros 6 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/resinasestet.jpg" alt="Resina estetica">
+      <h3>Resina estetica</h3>
+      <p>$550 MXN</p>
+      <button onclick="agregarAlCarrito('Resina estetica', 550)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/resinaindirecta.jpg" alt="Resina indirecta">
+      <h3>Resina indirecta</h3>
+      <p>$803 MXN</p>
+      <button onclick="agregarAlCarrito('Resina indirecta', 803)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/rinfanterior.jpg" alt="Resina infantil anterior">
+      <h3>Resina infantil anterior</h3>
+      <p>$350 MXN</p>
+      <button onclick="agregarAlCarrito('Resina infantil anterior', 350)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/rinfanpost.jpg" alt="Resina infantil posterior">
+      <h3>Resina infantil posterior</h3>
+      <p>$390 MXN</p>
+      <button onclick="agregarAlCarrito('Resina infantil posterior', 390)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/retirocorona.jpg" alt="Retiro de corona">
+      <h3>Retiro de corona por unidad</h3>
+      <p>$180 MXN</p>
+      <button onclick="agregarAlCarrito('Retiro de corona', 180)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/retiroposte.jpg" alt="Retiro poste">
+      <h3>Retiro  de poste</h3>
+      <p>$195 MXN</p>
+      <button onclick="agregarAlCarrito('Retiro poste', 195)">Agregar</button>
+    </div>
+  </div>
+
+   <!--Si agregas otros 5 productos-->
+    <div class="container">
+    <div class="product">
+         <img src="IMG/sellador.jpg" alt="Sellador">
+      <h3>Sellador de fosetas y fisuras</h3>
+      <p>$240 MXN</p>
+      <button onclick="agregarAlCarrito('Sellador', 240)">Agregar</button>
+    </div>
+    <div class="product">
+         <img src="IMG/14rx.jpg" alt="Serie 14 rx">
+      <h3>Serie 14 radiografias</h3>
+      <p>$820 MXN</p>
+      <button onclick="agregarAlCarrito('Serie 14 rx', 820)">Agregar</button>
+    </div>
+    <div class="product">
+       <img src="IMG/16rx.jpg" alt="Serie 16 rx">
+      <h3>Serie 16 radiografias</h3>
+      <p>$920 MXN</p>
+      <button onclick="agregarAlCarrito('Serie 16 rx', 920)">Agregar</button>
+    </div>
+    <div class="product">
+      <img src="IMG/trampa.jpg" alt="Trampa">
+      <h3>Trampa lingual/dedo</h3>
+      <p>$380 MXN</p>
+      <button onclick="agregarAlCarrito('Trampa', 380)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="IMG/pontico.jpg" alt="Unidad de pontico">
+      <h3>Unidad de pontico de porcelana/disilicato de litio sin laboratorio</h3>
+      <p>$330 MXN</p>
+      <button onclick="agregarAlCarrito('Unidad de pontico', 330)">Agregar</button>
+    </div>
+  </div>
+
+  <div id="carrito">
+    <h2>🧾 Carrito de Compras</h2>
+    <ul id="lista-carrito"></ul>
+    <p><strong>Total:</strong> $<span id="total">0</span> MXN</p>
+    <button onclick="generarPago()">Pagar</button>
+    <button id="btnListo">Listo</button>
+      <div id="ticket" class="ticket oculto"></div>
+    <svg id="barcode"></svg>
+    <button id="btnDescargar">Descargar Ticket</button>
+  </div>
+
+  <script>
+    let carrito = [];
+    let total = 0;
+
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      total += precio;
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('lista-carrito');
+      lista.innerHTML = '';
+      carrito.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.nombre} - $${item.precio}`;
+        lista.appendChild(li);
+      });
+      document.getElementById('total').textContent = total;
+    }
+
+    function generarPago() {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío");
+        return;
+      }
+
+      const codigo = "OXXO" + Math.floor(100000000000 + Math.random() * 900000000000);
+      JsBarcode("#barcode", codigo, {
+        format: "CODE128",
+        lineColor: "#000",
+        width: 2,
+        height: 60,
+        displayValue: true
+      });
+      alert("Código generado. Paga en OXXO con este código: " + codigo);
+    }
+// Botón de listo
+document.getElementById("btnListo").addEventListener("click", function() {
+    mostrarTicket();
+});
+
+function mostrarTicket() {
+    const ticket = document.getElementById("ticket");
+
+    if (carrito.length === 0) {
+        ticket.innerHTML = "<p>No hay productos seleccionados.</p>";
+        ticket.classList.remove("oculto");
+        return;
+    }
+
+    let total = 0;
+    let contenido = "<h3>Ticket de compra</h3><hr>";
+
+    carrito.forEach(item => {
+        contenido += `<p>${item.nombre} — $${item.precio}</p>`;
+        total += item.precio;
+    });
+
+    contenido += `<hr><p><strong>Total: $${total}</strong></p>`;
+
+    ticket.innerHTML = contenido;
+    ticket.classList.remove("oculto");
+}
+document.getElementById("btnDescargar").addEventListener("click", function() {
+    descargarTicket();
+});
+
+function descargarTicket() {
+    let texto = "📄 Ticket de compra\n\n";
+    let total = 0;
+
+    carrito.forEach(item => {
+        texto += `${item.nombre} — $${item.precio}\n`;
+        total += item.precio;
+    });
+
+    texto += `\nTOTAL: $${total}\n`;
+
+    // CREATING FILE
+    const blob = new Blob([texto], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ticket.txt"; // nombre del archivo
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+  </script>
+</body>
+</html>
